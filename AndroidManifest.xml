@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.jieh.alarmtile" android:versionCode="4" android:versionName="0.1.3">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
+    <queries>
+        <package android:name="com.coloros.alarmclock"/>
+        <package android:name="com.oplus.alarmclock"/>
+        <intent><action android:name="android.intent.action.SHOW_ALARMS"/></intent>
+    </queries>
+    <application android:label="闹钟磁贴" android:icon="@drawable/ic_alarm"
+        android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".LaunchAlarmActivity" android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/AlarmHandoffTheme"/>
+        <service android:name=".AlarmTileService" android:label="闹钟"
+            android:icon="@drawable/ic_alarm" android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+    </application>
+</manifest>
